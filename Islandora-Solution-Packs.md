@@ -14,4 +14,7 @@ A solution pack implements ```hook_islandora_required_objects()``` to create two
 ### Content Model Object 
 To let Islandora recognize this new content model, the solution pack must ingest an object of type 'fedora-system:ContentModel-3.0'. The DS-COMPOSITE-MODEL datastream of this content model object defines what datastreams are required or expected for objects of this model. This definition is for illustration only; is not enforced (in 7.x).
 ### Default collection 
-Islandora won't let you ingest an object without a collection configured to allow this content model. By convention, a solution pack will provide a collection with this content model in its 
+Islandora won't let you ingest an object without a collection configured to allow this content model. By convention, a solution pack will provide a collection with this content model in its Collection Policy.
+
+## Form Associations
+A solution pack should define the form to use for ingest/editing. This is given as an xml file and is registered using ```hook_islandora_xml_form_builder_form_associations()```. The association links this form to a specific datastream of this content model. 
